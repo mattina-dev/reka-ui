@@ -1,7 +1,7 @@
 {
   "name": "plugins",
   "type": "module",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "description": "Build-tool integrations for Reka UI: Nuxt module, component resolver and namespaced components.",
   "license": "MIT",
   "keywords": [
@@ -15,7 +15,7 @@
   "scripts": {
     "generate": "tsx ./src/namespaced/generate",
     "prebuild": "pnpm generate",
-    "build": "unbuild",
+    "build": "node init && unbuild",
     "prestub": "pnpm generate",
     "stub": "unbuild --stub"
   },
