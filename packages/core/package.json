@@ -75,14 +75,30 @@
   "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
-      "internal": ["./dist/internal.d.ts"],
-      "constant": ["./dist/constant.d.ts"],
-      "date": ["./dist/date.d.ts"],
-      "agent": ["./dist/agent.d.ts"],
-      "namespaced": ["./dist/namespaced/index.d.cts"],
-      "nuxt": ["./dist/nuxt/index.d.cts"],
-      "resolver": ["./dist/resolver/index.d.cts"],
-      "vapor": ["./dist/vapor/index.d.ts"]
+      "internal": [
+        "./dist/internal.d.ts"
+      ],
+      "constant": [
+        "./dist/constant.d.ts"
+      ],
+      "date": [
+        "./dist/date.d.ts"
+      ],
+      "agent": [
+        "./dist/agent.d.ts"
+      ],
+      "namespaced": [
+        "./dist/namespaced/index.d.cts"
+      ],
+      "nuxt": [
+        "./dist/nuxt/index.d.cts"
+      ],
+      "resolver": [
+        "./dist/resolver/index.d.cts"
+      ],
+      "vapor": [
+        "./dist/vapor/index.d.ts"
+      ]
     }
   },
   "files": [
@@ -101,8 +117,8 @@
     "!src/agent/test"
   ],
   "scripts": {
-    "build": "pnpm type-check && pnpm build-only",
-    "build-only": "tsdown && vite build -c vapor/vite.config.mjs && tsx scripts/postbuild.ts",
+    "build": "node init && pnpm type-check && pnpm build-only",
+    "build-only": "node init && tsdown && vite build -c vapor/vite.config.mjs && tsx scripts/postbuild.ts",
     "watch": "tsdown --watch",
     "type-check": "vue-tsc -p tsconfig.check.json --noEmit && vue-tsc -p tsconfig.vapor.json --noEmit",
     "test:run": "vitest run",
