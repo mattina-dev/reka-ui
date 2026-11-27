@@ -15,7 +15,7 @@
   "scripts": {
     "generate": "tsx ./src/namespaced/generate",
     "prebuild": "pnpm generate",
-    "build": "unbuild",
+    "build": "node init && unbuild",
     "prestub": "pnpm generate",
     "stub": "unbuild --stub"
   },

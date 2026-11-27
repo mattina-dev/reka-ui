@@ -3,4 +3,4 @@ module.exports = {
   content: ['./**/*.vue'],
   theme: {},
   plugins: [],
-}
+};

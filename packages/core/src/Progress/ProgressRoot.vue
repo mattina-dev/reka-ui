@@ -60,13 +60,13 @@ Defaulting to \`null\`.`)
 }
 
 function validateMax(max: number): number {
-  const isValidMaxError = isNumber(max) && !Number.isNaN(max) && max > 0
+  const isValidMaxError = Number.isFinite(max) && max > 0
 
   if (isValidMaxError)
     return max
 
   console.error(
-    `Invalid prop \`max\` of value \`${max}\` supplied to \`ProgressRoot\`. Only numbers greater than 0 are valid max values. Defaulting to \`${DEFAULT_MAX}\`.`,
+    `Invalid prop \`max\` of value \`${max}\` supplied to \`ProgressRoot\`. Only finite numbers greater than 0 are valid max values. Defaulting to \`${DEFAULT_MAX}\`.`,
   )
   return DEFAULT_MAX
 }

@@ -91,4 +91,4 @@ export default antfu(
       'jsonc/sort-array-values': 'off',
     },
   },
-)
+);

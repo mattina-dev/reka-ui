@@ -73,10 +73,10 @@ describe('given a changing maximum', () => {
     expect(error).toHaveBeenCalledOnce()
   })
 
-  it('validates the current value against the default when the supplied maximum is invalid', async () => {
+  it.each([0, Number.POSITIVE_INFINITY])('uses the default maximum when given %s', async (max) => {
     using error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const wrapper = mount(ProgressRoot, { props: { modelValue: 80, max: 100 } })
-    await wrapper.setProps({ max: 0 })
+    await wrapper.setProps({ max })
 
     expect(wrapper.attributes('aria-valuemax')).toBe('100')
     expect(wrapper.attributes('aria-valuenow')).toBe('80')

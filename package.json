@@ -11,8 +11,8 @@
   ],
   "scripts": {
     "story:dev": "pnpm --filter histoire story:dev --open",
-    "build": "pnpm run --filter reka-ui build && pnpm run --filter plugins build",
-    "build-only": "pnpm run -r build-only",
+    "build": "node init && pnpm run --filter reka-ui build && pnpm run --filter plugins build",
+    "build-only": "node init && pnpm run -r build-only",
     "package:check": "pnpm --filter reka-ui package:check",
     "docs:install": "pnpm --filter docs install",
     "docs:dev": "pnpm --filter docs docs:dev",
